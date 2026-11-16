@@ -635,7 +635,6 @@ $(function () {
     document.querySelector("#modal-member-dept").textContent = data.dept;
     document.querySelector("#modal-member-exp").textContent = data.exp;
     document.querySelector("#modal-member-bio").textContent = data.bio;
-    document.querySelector("#modal-member-quote").textContent = `"${data.quote}"`;
 
     const imgEl = document.querySelector("#modal-member-image");
     if (imgEl) {
