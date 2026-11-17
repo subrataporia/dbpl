@@ -697,6 +697,48 @@ $(function () {
     });
   }
 
+  const sustainabilityStories = document.querySelectorAll("[data-sustainability-story]");
+  const sustainabilityImages = document.querySelectorAll("[data-sustainability-image]");
+  const sustainabilityCaption = document.querySelector("[data-sustainability-caption]");
+
+  if (sustainabilityStories.length && sustainabilityImages.length && sustainabilityCaption) {
+    const activateSustainabilityStory = (story) => {
+      const activeId = story.dataset.sustainabilityStory;
+
+      sustainabilityStories.forEach((item) => {
+        const isActive = item === story;
+        item.classList.toggle("is-active", isActive);
+        item.setAttribute("aria-current", isActive ? "true" : "false");
+      });
+
+      sustainabilityImages.forEach((image) => {
+        const isActive = image.dataset.sustainabilityImage === activeId;
+        image.classList.toggle("is-active", isActive);
+        image.setAttribute("aria-hidden", String(!isActive));
+      });
+
+      sustainabilityCaption.textContent = story.dataset.storyLabel;
+    };
+
+    sustainabilityStories.forEach((story) => {
+      story.addEventListener("focusin", () => activateSustainabilityStory(story));
+    });
+
+    if ("IntersectionObserver" in window) {
+      const sustainabilityObserver = new IntersectionObserver(
+        (entries) => {
+          const activeEntry = entries.find((entry) => entry.isIntersecting);
+          if (activeEntry) {
+            activateSustainabilityStory(activeEntry.target);
+          }
+        },
+        { rootMargin: "-42% 0px -42% 0px" },
+      );
+
+      sustainabilityStories.forEach((story) => sustainabilityObserver.observe(story));
+    }
+  }
+
   const stats = document.querySelector("#journey-stats");
   const counters = stats?.querySelectorAll("[data-counter]");
 

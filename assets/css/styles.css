@@ -411,3 +411,37 @@ body {
     color: #ffffff;
     border-color: #e01e1a;
 }
+
+.sustainability-story-image {
+    opacity: 0;
+    transition: opacity 450ms ease;
+}
+
+.sustainability-story-image.is-active {
+    opacity: 1;
+}
+
+.sustainability-story-item {
+    display: flex;
+    min-height: 65vh;
+    align-items: center;
+    border-left: 2px solid #e5e7eb;
+    padding: 3rem 0 3rem 1.5rem;
+    transition: border-color 250ms ease;
+}
+
+.sustainability-story-item.is-active {
+    border-left-color: var(--color-primary);
+}
+
+.sustainability-story-item:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sustainability-story-image,
+    .sustainability-story-item {
+        transition: none;
+    }
+}
