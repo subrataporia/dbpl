@@ -1,23 +1,4 @@
 $(function () {
-  $(".dbpl-slider").slick({
-    arrows: true,
-    dots: false,
-    infinite: true,
-    autoplay: true,
-    autoplaySpeed: 3500,
-    adaptiveHeight: true,
-    accessibility: true,
-    prevArrow:
-      '<button type="button" class="slick-prev">' +
-      '<i class="bx bx-chevron-left" aria-hidden="true"></i>' +
-      '</button>',
-
-    nextArrow:
-      '<button type="button" class="slick-next">' +
-      '<i class="bx bx-chevron-right" aria-hidden="true"></i>' +
-      '</button>',
-  });
-
   $(".brands-slider").slick({
     arrows: true,
     dots: false,
